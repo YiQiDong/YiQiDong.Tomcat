@@ -20,8 +20,8 @@ if (!Directory.Exists("bin"))
 
 var Id = "tomcat";
 var Name = "Tomcat";
-var Version = "10.1.50";
-var SupportedJavaVersion = "11";
+var Version = "11.0.15";
+var SupportedJavaVersion = "17";
 
 
 Dictionary<string, string> mirrorDict = new Dictionary<string, string>()
