@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<ImplicitUsings>true</ImplicitUsings>
+		<TargetFramework>net8.0</TargetFramework>
+		<RollForward>Major</RollForward>
+    	<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Quick.Build" Version="1.0.20" />
+		<PackageReference Include="SharpCompress" Version="0.44.0" />
+		<PackageReference Include="YiQiDong.Core" Version="2026.5.113" />
+	</ItemGroup>
+</Project>
