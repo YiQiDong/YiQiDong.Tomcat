@@ -20,12 +20,25 @@ if (!Directory.Exists("bin"))
 
 var Id = "tomcat";
 var Name = "Tomcat";
+var Version = "8.5.100";
+var SupportedJavaVersion = "7";
+
+
+Dictionary<string, string> mirrorDict = new Dictionary<string, string>()
+{
+    ["https://archive.apache.org/dist/tomcat/"] = "archive.apache.org",
+    ["https://mirrors.huaweicloud.com/apache/tomcat/"] = "mirrors.huaweicloud.com"
+};
+
+Console.WriteLine($"请选择镜像站：");
+var mirror = QbSelect.ArrowSelect(mirrorDict.ToDictionary(t => t.Key, t => t.Value).ToArray(), selectedForegroundColor: ConsoleColor.Green);
+
 
 var tomcatInfo = new TomcatVersionInfo()
 {
-    lastestReleasedVersion = "8.5.100",
-    supportedJavaVersion = "7",
-    downloadUrl = $"https://archive.apache.org/dist/tomcat/tomcat-8/v8.5.100/bin/apache-tomcat-8.5.100.zip"
+    lastestReleasedVersion = Version,
+    supportedJavaVersion = SupportedJavaVersion,
+    downloadUrl = $"{mirror}tomcat-{Version.Split('.').First()}/v{Version}/bin/apache-tomcat-{Version}.zip"
 };
 
 var extractionOptions = new SharpCompress.Common.ExtractionOptions()
